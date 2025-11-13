@@ -1,14 +1,14 @@
 using Godot;
 using Godot.Collections;
+using System;
 
 namespace ArenaSurvival.Application.Systems
 {
     public partial class ShopManager : Node
     {
-        [Signal]
-        public delegate void OnShowShopUIEventHandler(Array<Domain.Data.AbilityData> offers);
+        public event Action<Array<Domain.Data.AbilityData>> OnShowShopUI = null!;
 
-        public event System.Action ShopPhaseEnded = null!;
+        public event Action ShopPhaseEnded = null!;
 
         private PoolManager _poolManager = null!;
 
@@ -22,7 +22,7 @@ namespace ArenaSurvival.Application.Systems
             if (Multiplayer.IsServer())
             {
                 var abilityOffers = _poolManager.GetRandomAbilities(3);
-                EmitSignal(SignalName.OnShowShopUI, abilityOffers);
+                OnShowShopUI?.Invoke(abilityOffers);
             }
         }
 

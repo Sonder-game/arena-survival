@@ -1,0 +1,6 @@
+/app/src/Domain/obj/Debug/net8.0/Domain.csproj.AssemblyReference.cache
+/app/src/Domain/obj/Debug/net8.0/Domain.GeneratedMSBuildEditorConfig.editorconfig
+/app/src/Domain/obj/Debug/net8.0/Domain.AssemblyInfoInputs.cache
+/app/src/Domain/obj/Debug/net8.0/Domain.AssemblyInfo.cs
+/app/src/Domain/obj/Debug/net8.0/Domain.csproj.CoreCompileInputs.cache
+/app/src/Domain/obj/Debug/net8.0/Domain.sourcelink.json

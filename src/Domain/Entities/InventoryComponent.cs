@@ -1,20 +1,20 @@
 using Godot;
 using ArenaSurvival.Domain.Data;
 using Godot.Collections;
+using System;
 
 namespace ArenaSurvival.Domain.Entities
 {
     public partial class InventoryComponent : Node
     {
-        [Signal]
-        public delegate void StatsChangedEventHandler();
+        public event Action StatsChanged = null!;
 
-        private Array<ItemData> _items = new Array<ItemData>();
+        private Array<ItemData> _items = new();
 
         public void AddItem(ItemData item)
         {
             _items.Add(item);
-            EmitSignal(SignalName.StatsChanged);
+            StatsChanged?.Invoke();
         }
 
         public Array<ItemData> GetItems()
