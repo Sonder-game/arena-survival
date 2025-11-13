@@ -28,3 +28,4 @@ renderer/rendering_method.mobile="gl_compatibility"
 
 GameManager="*res://src/Application/Systems/GameManager.cs"
 NetworkManager="*res://src/Infrastructure/Network/NetworkManager.cs"
+UIManager="*res://src/Infrastructure/UI/UIManager.cs"

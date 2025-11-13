@@ -15,7 +15,7 @@ namespace ArenaSurvival.Application.Systems
             LoadResources("res://data/items", _itemPool);
         }
 
-        private void LoadResources<T>(string path, Array<T> pool) where T : Resource
+        private void LoadResources<[MustBeVariant] T>(string path, Array<T> pool) where T : Resource
         {
             using var dir = DirAccess.Open(path);
             if (dir != null)

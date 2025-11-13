@@ -1,9 +1,10 @@
 using Godot;
 using System;
+using ArenaSurvival.Domain.Interfaces;
 
 namespace ArenaSurvival.Infrastructure.Network
 {
-    public partial class NetworkManager : Node
+    public partial class NetworkManager : Node, INetworkManager
     {
         public event Action<long> OnPlayerJoined;
         public event Action<long> OnPlayerLeft;

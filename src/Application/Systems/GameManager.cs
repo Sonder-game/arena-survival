@@ -1,6 +1,6 @@
 using Godot;
 using System;
-using ArenaSurvival.Infrastructure.Network;
+using ArenaSurvival.Domain.Interfaces;
 using ArenaSurvival.Application.Builders;
 using ArenaSurvival.Domain.Data;
 
@@ -13,7 +13,7 @@ namespace ArenaSurvival.Application.Systems
         private ShopManager _shopManager;
         private PoolManager _poolManager;
         private MultiplayerSpawner _playerSpawner;
-        private NetworkManager _networkManager;
+        private INetworkManager _networkManager;
 
         public enum GameState
         {
@@ -45,8 +45,10 @@ namespace ArenaSurvival.Application.Systems
             _playerSpawner = new MultiplayerSpawner { SpawnPath = GetPath() };
             AddChild(_playerSpawner);
 
-            _networkManager = GetNode<NetworkManager>("/root/NetworkManager");
+            _networkManager = GetNode<INetworkManager>("/root/NetworkManager");
             _networkManager.OnPlayerJoined += SpawnPlayer;
+
+            // The UIManager is now an Autoload, so it no longer needs to be instantiated here.
 
             _currentState = GameState.Lobby;
             GD.Print("GameManager initialized. Current state: Lobby");

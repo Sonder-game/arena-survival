@@ -1,8 +1,9 @@
 using Godot;
+using ArenaSurvival.Domain.Interfaces;
 
 namespace ArenaSurvival.Infrastructure.UI
 {
-    public partial class RTSCamera : Camera3D
+    public partial class RTSCamera : Camera3D, ICamera
     {
         [Export]
         public float PanSpeed { get; set; } = 10.0f;
