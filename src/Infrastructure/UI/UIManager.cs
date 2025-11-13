@@ -7,7 +7,7 @@ namespace ArenaSurvival.Infrastructure.UI
 {
     public partial class UIManager : Node
     {
-        private ShopManager _shopManager;
+        private ShopManager _shopManager = null!;
 
         public override void _Ready()
         {

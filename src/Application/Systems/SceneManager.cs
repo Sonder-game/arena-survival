@@ -5,7 +5,7 @@ namespace ArenaSurvival.Application.Systems
 {
     public partial class SceneManager : Node
     {
-        private Node _currentScene;
+        private Node _currentScene = null!;
 
         public void LoadGameWorld()
         {

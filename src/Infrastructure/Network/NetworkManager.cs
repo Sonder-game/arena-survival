@@ -6,8 +6,8 @@ namespace ArenaSurvival.Infrastructure.Network
 {
     public partial class NetworkManager : Node, INetworkManager
     {
-        public event Action<long> OnPlayerJoined;
-        public event Action<long> OnPlayerLeft;
+        public event Action<long> OnPlayerJoined = null!;
+        public event Action<long> OnPlayerLeft = null!;
 
         public override void _Ready()
         {

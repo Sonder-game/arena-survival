@@ -6,9 +6,9 @@ namespace ArenaSurvival.Domain.Entities
     public partial class PlayerController : CharacterBody3D
     {
         [Export]
-        public CharacterData Data { get; set; }
+        public CharacterData Data { get; set; } = null!;
 
-        private NavigationAgent3D _navAgent;
+        private NavigationAgent3D _navAgent = null!;
 
         public override void _Ready()
         {

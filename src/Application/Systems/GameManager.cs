@@ -8,12 +8,12 @@ namespace ArenaSurvival.Application.Systems
 {
     public partial class GameManager : Node
     {
-        private SceneManager _sceneManager;
-        private WaveManager _waveManager;
-        private ShopManager _shopManager;
-        private PoolManager _poolManager;
-        private MultiplayerSpawner _playerSpawner;
-        private INetworkManager _networkManager;
+        private SceneManager _sceneManager = null!;
+        private WaveManager _waveManager = null!;
+        private ShopManager _shopManager = null!;
+        private PoolManager _poolManager = null!;
+        private MultiplayerSpawner _playerSpawner = null!;
+        private INetworkManager _networkManager = null!;
 
         public enum GameState
         {
@@ -48,8 +48,6 @@ namespace ArenaSurvival.Application.Systems
             _networkManager = GetNode<INetworkManager>("/root/NetworkManager");
             _networkManager.OnPlayerJoined += SpawnPlayer;
 
-            // The UIManager is now an Autoload, so it no longer needs to be instantiated here.
-
             _currentState = GameState.Lobby;
             GD.Print("GameManager initialized. Current state: Lobby");
         }
@@ -58,7 +56,7 @@ namespace ArenaSurvival.Application.Systems
         {
             if (!Multiplayer.IsServer()) return;
 
-            var characterData = new CharacterData { BaseMoveSpeed = 5 }; // Placeholder
+            var characterData = new CharacterData { BaseMoveSpeed = 5 };
             var newPlayer = PlayerBuilder.CreatePlayer(characterData);
             newPlayer.Name = peerId.ToString();
             newPlayer.SetMultiplayerAuthority((int)peerId);
@@ -75,22 +73,18 @@ namespace ArenaSurvival.Application.Systems
             switch (_currentState)
             {
                 case GameState.Lobby:
-                    // In a real scenario, this would be triggered by a UI button or network event.
-                    // For now, let's transition directly to demonstrate the scene loading.
                     TransitionToState(GameState.WaveInProgress);
                     break;
                 case GameState.WaveInProgress:
                     _sceneManager.LoadGameWorld();
-                    _waveManager.StartWave(1); // To be enhanced with wave progression
+                    _waveManager.StartWave(1);
                     break;
                 case GameState.ShopPhase:
                     _shopManager.StartShopPhase();
                     break;
                 case GameState.BossFight:
-                    // Handle boss fight logic
                     break;
                 case GameState.GameEnd:
-                    // Handle game end logic
                     break;
                 default:
                     throw new ArgumentOutOfRangeException();

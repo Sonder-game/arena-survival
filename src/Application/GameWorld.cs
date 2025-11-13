@@ -5,8 +5,8 @@ namespace ArenaSurvival.Application
 {
     public partial class GameWorld : Node3D
     {
-        private PlayerController _player;
-        private Camera3D _camera;
+        private PlayerController _player = null!;
+        private Camera3D _camera = null!;
 
         public void Initialize(PlayerController player, Camera3D camera)
         {

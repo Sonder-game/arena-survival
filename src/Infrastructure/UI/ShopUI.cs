@@ -6,7 +6,7 @@ namespace ArenaSurvival.Infrastructure.UI
 {
     public partial class ShopUI : Control, IShopUI
     {
-        public event Action ShopClosed;
+        public event Action ShopClosed = null!;
 
         public override void _Input(InputEvent @event)
         {

@@ -7,10 +7,10 @@ namespace ArenaSurvival.Application.Systems
 {
     public partial class WaveManager : Node
     {
-        public event System.Action WaveCompleted;
+        public event System.Action WaveCompleted = null!;
 
-        private MultiplayerSpawner _enemySpawner;
-        private List<Node> _aliveEnemies = new List<Node>();
+        private MultiplayerSpawner _enemySpawner = null!;
+        private List<Node> _aliveEnemies = new ();
         private int _currentWaveNumber = 0;
 
         public override void _Ready()

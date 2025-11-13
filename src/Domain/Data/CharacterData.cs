@@ -6,7 +6,7 @@ namespace ArenaSurvival.Domain.Data
     public partial class CharacterData : Resource
     {
         [Export]
-        public string Name { get; set; }
+        public string Name { get; set; } = "";
 
         [Export]
         public float BaseHealth { get; set; }
@@ -15,6 +15,6 @@ namespace ArenaSurvival.Domain.Data
         public float BaseMoveSpeed { get; set; }
 
         [Export]
-        public AbilityData StartingAbility { get; set; }
+        public AbilityData StartingAbility { get; set; } = null!;
     }
 }

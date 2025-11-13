@@ -6,13 +6,13 @@ namespace ArenaSurvival.Domain.Data
     public partial class AbilityData : Resource
     {
         [Export]
-        public string Name { get; set; }
+        public string Name { get; set; } = "";
 
         [Export]
-        public string Description { get; set; }
+        public string Description { get; set; } = "";
 
         [Export]
-        public Texture2D Icon { get; set; }
+        public Texture2D Icon { get; set; } = null!;
 
         [Export]
         public float BaseValue { get; set; }
@@ -27,6 +27,6 @@ namespace ArenaSurvival.Domain.Data
         public Archetype Type { get; set; }
 
         [Export]
-        public string BehaviorScriptPath { get; set; }
+        public string BehaviorScriptPath { get; set; } = "";
     }
 }

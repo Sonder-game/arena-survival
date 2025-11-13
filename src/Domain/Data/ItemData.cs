@@ -6,10 +6,10 @@ namespace ArenaSurvival.Domain.Data
     public partial class ItemData : Resource
     {
         [Export]
-        public string Name { get; set; }
+        public string Name { get; set; } = "";
 
         [Export]
-        public StatModifier Modifiers { get; set; }
+        public StatModifier Modifiers { get; set; } = null!;
 
         [Export]
         public Archetype Type { get; set; }

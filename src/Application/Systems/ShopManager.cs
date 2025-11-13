@@ -1,5 +1,4 @@
 using Godot;
-using ArenaSurvival.Domain.Interfaces;
 using Godot.Collections;
 
 namespace ArenaSurvival.Application.Systems
@@ -9,9 +8,9 @@ namespace ArenaSurvival.Application.Systems
         [Signal]
         public delegate void OnShowShopUIEventHandler(Array<Domain.Data.AbilityData> offers);
 
-        public event System.Action ShopPhaseEnded;
+        public event System.Action ShopPhaseEnded = null!;
 
-        private PoolManager _poolManager;
+        private PoolManager _poolManager = null!;
 
         public override void _Ready()
         {

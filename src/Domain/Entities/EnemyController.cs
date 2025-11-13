@@ -6,7 +6,7 @@ namespace ArenaSurvival.Domain.Entities
     public partial class EnemyController : CharacterBody3D
     {
         [Export]
-        public CharacterData Data { get; set; }
+        public CharacterData Data { get; set; } = null!;
 
         public override void _PhysicsProcess(double delta)
         {

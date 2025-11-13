@@ -7,6 +7,6 @@ namespace ArenaSurvival.Domain.Data
     public partial class WaveData : Resource
     {
         [Export]
-        public Array<EnemySpawnInfo> Spawns { get; set; }
+        public Array<EnemySpawnInfo> Spawns { get; set; } = new();
     }
 }
