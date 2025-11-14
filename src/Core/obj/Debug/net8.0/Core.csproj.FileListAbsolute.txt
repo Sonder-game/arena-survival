@@ -1,0 +1,12 @@
+/app/src/Core/bin/Debug/net8.0/Core.deps.json
+/app/src/Core/bin/Debug/net8.0/Core.dll
+/app/src/Core/bin/Debug/net8.0/Core.pdb
+/app/src/Core/obj/Debug/net8.0/Core.GeneratedMSBuildEditorConfig.editorconfig
+/app/src/Core/obj/Debug/net8.0/Core.AssemblyInfoInputs.cache
+/app/src/Core/obj/Debug/net8.0/Core.AssemblyInfo.cs
+/app/src/Core/obj/Debug/net8.0/Core.csproj.CoreCompileInputs.cache
+/app/src/Core/obj/Debug/net8.0/Core.sourcelink.json
+/app/src/Core/obj/Debug/net8.0/Core.dll
+/app/src/Core/obj/Debug/net8.0/refint/Core.dll
+/app/src/Core/obj/Debug/net8.0/Core.pdb
+/app/src/Core/obj/Debug/net8.0/ref/Core.dll

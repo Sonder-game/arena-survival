@@ -1,0 +1,15 @@
+<Project Sdk="Godot.NET.Sdk/4.5.1">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="src\Application\Application.csproj" />
+    <ProjectReference Include="src\Core\Core.csproj" />
+    <ProjectReference Include="src\Domain\Domain.csproj" />
+    <ProjectReference Include="src\Infrastructure\Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>
